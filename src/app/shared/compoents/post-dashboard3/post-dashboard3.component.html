@@ -1,0 +1,20 @@
+
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <app-post-form3></app-post-form3>
+        </div>
+    </div>
+    <div class="row" *ngIf="postArr.length>0 else nopost">
+        <div class="col-md-4" *ngFor=" let post of postArr  ; trackBy : onTrack">
+            <app-post-card3
+            [Post]="post"
+            ></app-post-card3>
+        </div>
+    </div>
+</div>
+
+<ng-template #nopost>
+    <p class="alert alert-info">posts not found...</p>
+</ng-template>

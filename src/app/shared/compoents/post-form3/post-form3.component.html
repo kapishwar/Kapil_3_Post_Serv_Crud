@@ -1,0 +1,29 @@
+
+
+<mat-card>
+    <h2>
+        {{IsInEditMode ? ' Update Posts': 'Add posts'}}
+    </h2>
+    <form #postform="ngForm" (ngSubmit)="onSubmit()">
+
+        <div class="form-group">
+            <label for="title">Title</label>
+            <input type="text" name="title" title="title" ngModel required class="form-control">
+        </div>
+        <div class="form-group">
+            <label for="content">Content</label>
+            <textarea name="content" id="content" ngModel required class="form-control" rows="3"></textarea>
+        </div>
+
+        <button 
+        *ngIf="!IsInEditMode"
+        [disabled]="postform.invalid"
+        mat-raised-button color="primary" class="w-100">Add Posts</button>
+    </form>
+
+    <button
+    (click)="onUpdate()"
+    *ngIf="IsInEditMode"
+    [disabled]="postform.invalid"
+    mat-raised-button color="warn" class="w-100">Update Posts</button>
+</mat-card>
